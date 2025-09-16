@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Task</title>
+    <!-- We're using a CDN for Tailwind CSS here for a self-contained example -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Add a custom font to improve the look and feel */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 flex items-center justify-center min-h-screen p-4">
+    <!-- The form now has a proper action and a save button of type submit -->
+    <form method="post" action="" class="flex flex-col p-8 bg-white rounded-3xl shadow-lg w-full max-w-sm space-y-4">
+        <p class="font-bold text-2xl text-center mb-4">Add Task</p>
+
+        <label for="title" class="text-lg font-medium text-gray-700">Title:</label>
+        <input name="title" type="text"
+            class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value="{{task.title}}" placeholder="Task Title">
+
+        <label for="description" class="text-lg font-medium text-gray-700">Description:</label>
+        <input name="description" type="text"
+            class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value="{{task.description}}" placeholder="Task Description">
+
+        {% csrf_token %}
+
+        <label for="due_date" class="text-lg font-medium text-gray-700">Due Date:</label>
+        <!-- The input type is now 'date' to use the native date picker -->
+        <input name="due_date" type="date"
+            class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value="{{task.due_date}}">
+
+        <label for="due_time" class="text-lg font-medium text-gray-700">Due Time:</label>
+        <!-- The input type is now 'time' to use the native time picker -->
+        <input name="due_time" type="time"
+            class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value="{{task.due_time}}">
+
+        <div class="flex gap-4 justify-center mt-6">
+            <!-- Corrected button type to "submit" to allow form submission -->
+            <button type="submit"
+                class="bg-blue-600 text-white font-semibold px-6 py-2 rounded-full shadow-md hover:bg-blue-700 transition-colors duration-200">
+                Save
+            </button>
+            <!-- This link navigates back without submitting the form -->
+            <a href="/"
+                class="bg-red-500 text-white font-semibold px-6 py-2 rounded-full shadow-md hover:bg-red-600 transition-colors duration-200 flex items-center justify-center">
+                Cancel
+            </a>
+        </div>
+    </form>
+</body>
+
+</html>
